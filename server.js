@@ -2,7 +2,7 @@
 /**
  * dich-proxy.js — Poiiky Dich Proxy (P1 của PLAN-NANG-CAP-DICH-AI-VIET-HOA.md)
  *
- * Vai trò: cầu nối dịch phụ đề giữa app khách và VietAPI (gpt-5.6-luna).
+ * Vai trò: cầu nối dịch phụ đề giữa app khách và VietAPI (deepseek-v4-flash).
  *  - Key vendor `sk-…` CHỈ nằm ở ĐÂY (env VIETAPI_KEY) — app khách KHÔNG chứa key.
  *  - Khách gửi Authorization: Bearer <device-token> (app tự sinh từ license+HWID, dùng cho quota).
  *  - Proxy GHI ĐÈ system message = BẢN LUẬT DỊCH CỐ ĐỊNH (sửa tại chỗ, mọi khách nhận ngay, khỏi build app).
@@ -28,7 +28,7 @@ const CFG = {
     || process.env.HTTP_PORT || process.env.DICH_PORT || '8788'),
   upstream: process.env.VIETAPI_UPSTREAM || 'https://api.vietapi.tech/v1/chat/completions',
   key: process.env.VIETAPI_KEY || '',                       // BẮT BUỘC đặt bằng env — KHÔNG hardcode
-  model: process.env.DICH_MODEL || 'gpt-5.6-luna',
+  model: process.env.DICH_MODEL || 'deepseek-v4-flash',
   maxReqNgay: parseInt(process.env.DICH_MAX_REQ_NGAY || '800'),  // ~40 video/lượt-thiết-bị/ngày (≈20 req/video)
   timeoutMs: parseInt(process.env.DICH_TIMEOUT_MS || '240000'),   // 240s — đủ cho batch 50 câu AI nặng; Railway/Cloudflare cần cấu hình timeout tương ứng
   retryUpstream: parseInt(process.env.DICH_RETRY_UPSTREAM || '1'), // retry 1 lần khi upstream timeout/5xx
